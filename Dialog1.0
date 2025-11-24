@@ -1,0 +1,26 @@
+class Joi:
+    def __init__(self, name, version):
+        self.name = name
+        self.version = version
+        self.messages = []
+
+    def joi_data(self):
+        user_name = input("What is your name?: ")
+
+        try:
+            user_age = input("Your age:")
+            age = int(user_age)
+
+            if age >= 18:
+                print("Loading...")
+                return f"Hi, {user_name}, Iam {self.name}, version - {self.version}."
+            else:
+                print("Admission is only for those aged 15 years or older")
+                return "Access is prohibited!"
+
+        except ValueError:
+            return "Mistake! Enter a number for the age."
+
+
+joi = Joi('Joi', "1.0")
+print(joi.joi_data())
